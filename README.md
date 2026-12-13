@@ -9,7 +9,7 @@ Sab kuch GitHub Actions ke free runner par chalta hai. Aapka PC band rahe to bhi
 2. Gemini free tier se Hinglish script banti hai
 3. `edge-tts` free neural voice se voiceover banta hai (koi API key nahi)
 4. Captions apne aap lagti hain
-5. Visuals: `assets/<topic-id>/` mein aapki screen recording ho to wahi, warna automated cards
+5. Visuals: asli stock clips (Pixabay) background mein, ya `assets/<topic-id>/` ki recording, warna automated cards
 6. ffmpeg se 1080p video render hota hai + thumbnail banti hai
 7. YouTube Data API se upload hota hai (default `private` — aap dekh ke publish karenge)
 
@@ -19,6 +19,7 @@ Har stage file-based hai, isliye beech mein fail ho to dobara chalane par wahi s
 
 1. **Secrets** — repo → Settings → Secrets and variables → Actions mein ye add karein:
    - `GEMINI_API_KEY` — aistudio.google.com se free
+   - `PIXABAY_KEY` — pixabay.com se free API key (stock footage ke liye)
    - `YT_CLIENT_ID`, `YT_CLIENT_SECRET` — Google Cloud Console → OAuth client ("TVs and Limited Input devices")
    - `YT_REFRESH_TOKEN` — `tools/auth_device.py` chala kar milta hai
 2. **Actions on** — repo → Actions tab → workflow enable.

@@ -18,6 +18,13 @@ video:
   music_volume: 0.05
   burn_captions: true
 
+visual:
+  # stock = Pixabay se asli clips, cards = generated cards, clips = assets/ folder
+  source: "stock"
+  per_section: 1
+  min_seconds: 3
+  stock_query_extra: "business finance india"
+
 upload:
   # private = draft (aap dekh ke publish karenge), unlisted, public
   privacy: "private"

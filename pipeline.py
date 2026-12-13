@@ -110,12 +110,13 @@ Niyam:
 - {sections} sections. Har section 2-4 sentences ka narration, aur screen par kya dikhega uska hint.
 - Pehle section mein 5 second ka hook. Aakhri section mein clear call-to-action.
 - Koi fake number ya fake client ka naam mat banao; dummy example theek hai.
+- Har section ke liye "broll" mein aise English keywords do jo stock footage sites par milte hain (office, laptop, money, meeting, city, cafe, notebook, calculator, handshake, charts).
 - Sirf JSON do, koi extra text nahi.
 
 JSON shape:
 {{"title": "60 chars tak ka clickable title (Hinglish)",
   "hook": "ek line hook",
-  "sections": [{{"heading": "2-4 word heading", "narration": "bolne wala text", "screen": "screen par kya dikhe"}}],
+  "sections": [{{"heading": "2-4 word heading", "narration": "bolne wala text", "screen": "screen par kya dikhe", "broll": "2-4 English stock-footage keywords (e.g. office desk laptop)"}}],
   "description": "YouTube description, 3-4 lines, Hinglish",
   "tags": ["8 tags"],
   "thumbnail_text": "3-4 word bada text"}}"""
@@ -183,6 +184,7 @@ def clean_script(data: dict, topic: dict) -> dict:
                 "heading": (s.get("heading") or "").strip() or "Aage",
                 "narration": narration,
                 "screen": (s.get("screen") or "").strip(),
+                "broll": (s.get("broll") or "").strip(),
             })
     if not sections:
         raise SystemExit("Script khali hai.")
@@ -328,6 +330,71 @@ def make_card(path: Path, heading: str, kicker: str, cfg: dict,
         draw.text((w * 0.08, y), line, font=f_head, fill=(240, 244, 250))
         y += h * 0.095
     img.save(path)
+
+
+
+def fetch_stock_clips(queries: list[str], work: Path, cfg: dict, per_query: int = 2) -> list[Path]:
+    """Pixabay se asli stock clips download karo. Key na ho ya kuch na mile to khali list."""
+    key = os.environ.get("PIXABAY_KEY", "").strip()
+    if not key:
+        log("PIXABAY_KEY nahi mila — stock clips skip, cards use honge")
+        return []
+    import requests
+
+    out_dir = work / "stock"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    extra = (cfg.get("visual", {}).get("stock_query_extra") or "").strip()
+    min_len = float(cfg.get("visual", {}).get("min_seconds", 3))
+    found: list[Path] = []
+    seen: set[str] = set()
+
+    for q in queries:
+        query = f"{q} {extra}".strip() if extra else q
+        try:
+            r = requests.get("https://pixabay.com/api/videos/", params={
+                "key": key, "q": query, "per_page": 15, "safesearch": "true",
+                "video_type": "film", "orientation": "horizontal",
+            }, timeout=60)
+            if r.status_code != 200:
+                log(f"Pixabay '{query}' -> HTTP {r.status_code}")
+                continue
+            hits = r.json().get("hits", [])
+        except Exception as exc:  # noqa: BLE001
+            log(f"Pixabay fail '{query}': {exc}")
+            continue
+
+        taken = 0
+        for hit in hits:
+            if taken >= per_query:
+                break
+            if float(hit.get("duration", 0) or 0) < min_len:
+                continue
+            vids = hit.get("videos") or {}
+            for size in ("large", "medium", "small"):
+                url = (vids.get(size) or {}).get("url")
+                if url and url not in seen:
+                    break
+            else:
+                continue
+            seen.add(url)
+            dest = out_dir / f"{hit.get('id')}.mp4"
+            if not dest.exists():
+                try:
+                    with requests.get(url, stream=True, timeout=120) as resp:
+                        resp.raise_for_status()
+                        with open(dest, "wb") as f:
+                            for chunk in resp.iter_content(chunk_size=1 << 16):
+                                f.write(chunk)
+                except Exception as exc:  # noqa: BLE001
+                    log(f"clip download fail {url[:60]}: {exc}")
+                    dest.unlink(missing_ok=True)
+                    continue
+            found.append(dest)
+            taken += 1
+        if found:
+            log(f"Pixabay '{query}': {taken} clip")
+    log(f"Stock clips total: {len(found)}")
+    return found
 
 
 def section_media(media_dir: Path, idx: int) -> list[Path]:
@@ -592,8 +659,15 @@ def main() -> None:
     # visuals
     media_dir = ASSETS / topic["id"]
     clips = section_media(media_dir, 0)
-    log(f"Visuals: {len(clips)} file(s) mili ({media_dir.relative_to(ROOT)})" if clips
-        else "Visuals: koi recording nahi mili — cards se video banega")
+    if clips:
+        log(f"Visuals: {len(clips)} recording mili ({media_dir.relative_to(ROOT)})")
+    elif (cfg.get("visual", {}).get("source") == "stock") and not args.demo:
+        queries = [sec.get("broll") or sec["heading"] for sec in sections]
+        clips = fetch_stock_clips(queries, work, cfg)
+        if clips:
+            log(f"Visuals: {len(clips)} stock clips mile")
+        else:
+            log("Visuals: stock nahi mila — cards se video banega")
     if not clips:
         media_dir.mkdir(parents=True, exist_ok=True)
         (media_dir / "README.txt").write_text(
