@@ -1,0 +1,46 @@
+# YT Auto — channel settings. Yahan values badal kar behaviour badal sakte hain.
+
+channel:
+  name: "Sheet Kaam"
+  language: "Hinglish"
+
+voice:
+  # edge-tts ki free neural voices. Hinglish ke liye hi-IN best hai.
+  primary: "hi-IN-MadhurNeural"
+  rate: "+0%"
+  pitch: "+0Hz"
+
+video:
+  width: 1920
+  height: 1080
+  fps: 30
+  pad_seconds: 0.7
+  music_volume: 0.05
+  burn_captions: true
+
+upload:
+  # private = draft (aap dekh ke publish karenge), unlisted, public
+  privacy: "private"
+  category_id: "28"          # 28 = Science & Technology
+  made_for_kids: false
+  # agar video mein realistic AI scenes ya cloned voice ho to true karein
+  synthetic_media: false
+  tags:
+    - "hindi tutorial"
+    - "freelancing"
+    - "small business"
+    - "excel"
+    - "google sheets"
+    - "automation"
+
+script:
+  # Gemini model — pehla jo chale wahi use hoga
+  models:
+    - "gemini-flash-latest"
+    - "gemini-2.5-flash"
+  sections: 9
+
+render:
+  caption_font: "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+  crf: 21
+  preset: "veryfast"

@@ -1,0 +1,94 @@
+name: daily-video
+
+on:
+  schedule:
+    # 03:30 UTC = 09:00 IST — roz ek video
+    - cron: "30 3 * * *"
+    # mahine ki 1 tareekh: repo active rakhne ke liye (GitHub 60 din inactivity par cron band kar deta hai)
+    - cron: "0 4 1 * *"
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Topic id (khali chhodein = plan se agla)"
+        required: false
+        default: ""
+      privacy:
+        description: "private (draft) | unlisted | public"
+        required: false
+        default: "private"
+      dry_run:
+        description: "true = sirf render, upload nahi"
+        required: false
+        default: "false"
+      demo:
+        description: "true = bina Gemini key ke test video (topic use nahi hota)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yt-auto
+  cancel-in-progress: false
+
+jobs:
+  make-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: ffmpeg aur fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Pipeline chalao
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TOPIC: ${{ inputs.topic }}
+          PRIVACY: ${{ inputs.privacy }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          DEMO: ${{ inputs.demo }}
+        run: |
+          set -euo pipefail
+          ARGS="--all --privacy ${PRIVACY:-private}"
+          if [ -n "${TOPIC:-}" ]; then ARGS="$ARGS --topic ${TOPIC}"; fi
+          if [ "${DRY_RUN:-false}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ "${DEMO:-false}" = "true" ]; then ARGS="$ARGS --demo"; fi
+          python pipeline.py $ARGS
+
+      - name: Video aur thumbnail
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ github.run_number }}
+          path: |
+            work/**/final.mp4
+            work/**/thumb.jpg
+            work/**/script.json
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: State save karo
+        if: success()
+        run: |
+          git config user.name "yt-auto"
+          git config user.email "yt-auto@users.noreply.github.com"
+          git add state/state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "state: $(date -u +%F)"
+            git push
+          fi
