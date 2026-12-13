@@ -19,7 +19,7 @@ Har stage file-based hai, isliye beech mein fail ho to dobara chalane par wahi s
 
 1. **Secrets** — repo → Settings → Secrets and variables → Actions mein ye add karein:
    - `GEMINI_API_KEY` — aistudio.google.com se free
-   - `PIXABAY_KEY` — pixabay.com se free API key (stock footage ke liye)
+   - `PIXABAY_KEY` ya `PEXELS_KEY` — dono free; jo bhi mile wahi chalega (stock footage ke liye)
    - `YT_CLIENT_ID`, `YT_CLIENT_SECRET` — Google Cloud Console → OAuth client ("TVs and Limited Input devices")
    - `YT_REFRESH_TOKEN` — `tools/auth_device.py` chala kar milta hai
 2. **Actions on** — repo → Actions tab → workflow enable.

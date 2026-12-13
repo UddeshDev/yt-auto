@@ -333,11 +333,73 @@ def make_card(path: Path, heading: str, kicker: str, cfg: dict,
 
 
 
-def fetch_stock_clips(queries: list[str], work: Path, cfg: dict, per_query: int = 2) -> list[Path]:
-    """Pixabay se asli stock clips download karo. Key na ho ya kuch na mile to khali list."""
+def _pexels_clips(queries: list[str], work: Path, cfg: dict, per_query: int) -> list[Path]:
+    key = os.environ.get("PEXELS_KEY", "").strip()
+    if not key:
+        return []
+    import requests
+
+    out_dir = work / "stock"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    extra = (cfg.get("visual", {}).get("stock_query_extra") or "").strip()
+    min_len = float(cfg.get("visual", {}).get("min_seconds", 3))
+    found: list[Path] = []
+    seen: set[str] = set()
+
+    for q in queries:
+        query = f"{q} {extra}".strip() if extra else q
+        try:
+            r = requests.get("https://api.pexels.com/videos/search",
+                             headers={"Authorization": key},
+                             params={"query": query, "per_page": 15,
+                                     "orientation": "landscape", "size": "medium"},
+                             timeout=60)
+            if r.status_code != 200:
+                log(f"Pexels '{query}' -> HTTP {r.status_code}")
+                continue
+            vids = r.json().get("videos", [])
+        except Exception as exc:  # noqa: BLE001
+            log(f"Pexels fail '{query}': {exc}")
+            continue
+
+        taken = 0
+        for vid in vids:
+            if taken >= per_query:
+                break
+            if float(vid.get("duration", 0) or 0) < min_len:
+                continue
+            files = sorted(
+                [f for f in vid.get("video_files", []) if f.get("link")],
+                key=lambda f: abs((f.get("width") or 0) - 1920),
+            )
+            if not files:
+                continue
+            url = files[0]["link"]
+            if url in seen:
+                continue
+            seen.add(url)
+            dest = out_dir / f"pexels_{vid.get('id')}.mp4"
+            if not dest.exists():
+                try:
+                    with requests.get(url, stream=True, timeout=180) as resp:
+                        resp.raise_for_status()
+                        with open(dest, "wb") as f:
+                            for chunk in resp.iter_content(chunk_size=1 << 16):
+                                f.write(chunk)
+                except Exception as exc:  # noqa: BLE001
+                    log(f"clip download fail: {exc}")
+                    dest.unlink(missing_ok=True)
+                    continue
+            found.append(dest)
+            taken += 1
+        if taken:
+            log(f"Pexels '{query}': {taken} clip")
+    return found
+
+
+def _pixabay_clips(queries: list[str], work: Path, cfg: dict, per_query: int) -> list[Path]:
     key = os.environ.get("PIXABAY_KEY", "").strip()
     if not key:
-        log("PIXABAY_KEY nahi mila — stock clips skip, cards use honge")
         return []
     import requests
 
@@ -370,30 +432,44 @@ def fetch_stock_clips(queries: list[str], work: Path, cfg: dict, per_query: int 
             if float(hit.get("duration", 0) or 0) < min_len:
                 continue
             vids = hit.get("videos") or {}
+            url = None
             for size in ("large", "medium", "small"):
                 url = (vids.get(size) or {}).get("url")
-                if url and url not in seen:
+                if url:
                     break
-            else:
+            if not url or url in seen:
                 continue
             seen.add(url)
-            dest = out_dir / f"{hit.get('id')}.mp4"
+            dest = out_dir / f"pixabay_{hit.get('id')}.mp4"
             if not dest.exists():
                 try:
-                    with requests.get(url, stream=True, timeout=120) as resp:
+                    with requests.get(url, stream=True, timeout=180) as resp:
                         resp.raise_for_status()
                         with open(dest, "wb") as f:
                             for chunk in resp.iter_content(chunk_size=1 << 16):
                                 f.write(chunk)
                 except Exception as exc:  # noqa: BLE001
-                    log(f"clip download fail {url[:60]}: {exc}")
+                    log(f"clip download fail: {exc}")
                     dest.unlink(missing_ok=True)
                     continue
             found.append(dest)
             taken += 1
-        if found:
+        if taken:
             log(f"Pixabay '{query}': {taken} clip")
-    log(f"Stock clips total: {len(found)}")
+    return found
+
+
+def fetch_stock_clips(queries: list[str], work: Path, cfg: dict, per_query: int = 1) -> list[Path]:
+    """Stock clips laao — Pexels (PEXELS_KEY) ya Pixabay (PIXABAY_KEY), jo mile."""
+    found: list[Path] = []
+    if os.environ.get("PEXELS_KEY", "").strip():
+        found = _pexels_clips(queries, work, cfg, per_query)
+    if not found and os.environ.get("PIXABAY_KEY", "").strip():
+        found = _pixabay_clips(queries, work, cfg, per_query)
+    if not found:
+        log("Stock clips nahi mile (key missing ya results khali) — cards use honge")
+    else:
+        log(f"Stock clips total: {len(found)}")
     return found
 
 
