@@ -1,7 +1,7 @@
 # YT Auto — channel settings. Yahan values badal kar behaviour badal sakte hain.
 
 channel:
-  name: "Sheet Kaam"
+  name: "Business Ka Hisaab"
   language: "Hinglish"
 
 voice:
@@ -33,12 +33,12 @@ upload:
   # agar video mein realistic AI scenes ya cloned voice ho to true karein
   synthetic_media: false
   tags:
-    - "hindi tutorial"
+    - "business hinglish"
     - "freelancing"
-    - "small business"
-    - "excel"
-    - "google sheets"
-    - "automation"
+    - "small business india"
+    - "pricing"
+    - "cash flow"
+    - "profit"
 
 script:
   # Gemini model — pehla jo chale wahi use hoga

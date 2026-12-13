@@ -662,7 +662,8 @@ def main() -> None:
     if clips:
         log(f"Visuals: {len(clips)} recording mili ({media_dir.relative_to(ROOT)})")
     elif (cfg.get("visual", {}).get("source") == "stock") and not args.demo:
-        queries = [sec.get("broll") or sec["heading"] for sec in sections]
+        topic_broll = " ".join(topic.get("broll") or [])
+        queries = [sec.get("broll") or topic_broll or sec["heading"] for sec in sections]
         clips = fetch_stock_clips(queries, work, cfg)
         if clips:
             log(f"Visuals: {len(clips)} stock clips mile")

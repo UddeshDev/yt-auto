@@ -1,36 +1,344 @@
 {
-  "niche": "Freelancers aur small businesses ke liye Hinglish software tutorials",
-  "tool": "LibreOffice Calc / Google Sheets (sab free)",
+  "niche": "Business Ka Hisaab",
+  "positioning": "Freelancers aur small-business owners ke liye pricing, cash flow aur growth ke faisle, simple Hinglish mein: ek video, ek idea, ek example.",
+  "format": {
+    "minutes": [
+      4,
+      6
+    ],
+    "videos_per_week": 3,
+    "visuals": "Pixabay stock B-roll + original voiceover + simple text/number overlays; screen recording nahi."
+  },
   "videos": [
-    {"id": "inv-01", "week": 1, "title": "Freelancer ka pehla professional invoice (free tool se)", "promise": "Bina paid software ke 5 minute mein invoice banega", "record": "Calc kholke invoice template banate hue"},
-    {"id": "inv-02", "week": 1, "title": "Invoice mein GST aur tax line kaise jodein", "promise": "Galat tax line se bachne ka simple formula", "record": "Calc mein tax column aur total"},
-    {"id": "inv-03", "week": 1, "title": "Payment late ho to reminder kaise bhejein", "promise": "Overdue list se ready reminder message", "record": "Due date column + filter + message"},
-    {"id": "sal-01", "week": 2, "title": "Lead tracker sheet — 15 min mein setup", "promise": "Har naya client ek jagah, koi lead nahi bhoolega", "record": "Sheet banate hue: name, source, status"},
-    {"id": "sal-02", "week": 2, "title": "Follow-up ka system jo khud yaad dilaye", "promise": "Follow-up date se aaj ka kaam list", "record": "Conditional formatting + filter"},
-    {"id": "sal-03", "week": 2, "title": "Quote aur proposal 2 minute mein", "promise": "Same template se har client ka quote", "record": "Quote template + dropdown"},
-    {"id": "prj-01", "week": 3, "title": "Project tracker — 3 clients, ek sheet", "promise": "Kaun sa kaam kahan atka hai, ek nazar mein", "record": "Project sheet + status column"},
-    {"id": "prj-02", "week": 3, "title": "Time log — kitne ghante kis client ke", "promise": "Billable hours ka hisaab bina app ke", "record": "Time log sheet + sumifs"},
-    {"id": "prj-03", "week": 3, "title": "Client ko status update bhejna aasan", "promise": "Sheet se ready status message", "record": "Concatenate formula se update"},
-    {"id": "csh-01", "week": 4, "title": "Expense tracker jo 5 minute mein bane", "promise": "Mahine ka kharch ek sheet mein", "record": "Category dropdown + sum"},
-    {"id": "csh-02", "week": 4, "title": "Cash flow forecast — agle 3 mahine", "promise": "Paisa kab aayega, kab kharch hoga", "record": "Income/expense columns + running total"},
-    {"id": "csh-03", "week": 4, "title": "Profit dashboard 6 formulas se", "promise": "Revenue, cost aur profit ek chart mein", "record": "Pivot + chart"},
-    {"id": "rep-01", "week": 5, "title": "Monthly report client ko 10 minute mein", "promise": "Ek template, har mahine fill", "record": "Report layout + chart"},
-    {"id": "rep-02", "week": 5, "title": "Chart jo client ko turant samajh aaye", "promise": "Galat chart se bachke sahi chart", "record": "Bar vs line chart demo"},
-    {"id": "rep-03", "week": 5, "title": "KPI sheet — 5 numbers jo matter karte hain", "promise": "Apna business 5 numbers mein", "record": "KPI sheet + sparkline"},
-    {"id": "cln-01", "week": 6, "title": "Duplicate data saaf karna", "promise": "Hazaron rows mein duplicate dhoondhna", "record": "Conditional formatting + countif"},
-    {"id": "cln-02", "week": 6, "title": "Data validation — galat entry ruk jaye", "promise": "Dropdown aur rules se galti band", "record": "Data validation menu"},
-    {"id": "cln-03", "week": 6, "title": "Sheet ko printable aur presentable banana", "promise": "Client ko bhejne layak format", "record": "Formatting + print setup"},
-    {"id": "wfl-01", "week": 7, "title": "Sheet se khud email — free Apps Script", "promise": "Reminder email bina kisi paid tool ke", "record": "Apps Script editor + trigger"},
-    {"id": "wfl-02", "week": 7, "title": "Naya form entry seedha sheet mein", "promise": "Client enquiry apne aap sheet mein", "record": "Google Form + sheet link"},
-    {"id": "wfl-03", "week": 7, "title": "Backup — data kabhi na jaye", "promise": "Roz ka automatic backup", "record": "Copy + version history"},
-    {"id": "web-01", "week": 8, "title": "Free website 20 minute mein", "promise": "Bina coding ke ek page site", "record": "Google Sites demo"},
-    {"id": "web-02", "week": 8, "title": "Booking page jo client khud bhare", "promise": "Appointment link jo sheet se juda", "record": "Booking form demo"},
-    {"id": "web-03", "week": 8, "title": "Contact form se lead sheet tak", "promise": "Enquiry ka pura rasta", "record": "Form to sheet flow"},
-    {"id": "hnd-01", "week": 9, "title": "Client handover doc — kaam khatam kaise karein", "promise": "Handover professional lage", "record": "Doc template"},
-    {"id": "hnd-02", "week": 9, "title": "Apna template pack banao aur bech do", "promise": "Ek baar banao, baar baar use karo", "record": "Template pack structure"},
-    {"id": "hnd-03", "week": 9, "title": "Pricing calculator — kaam ka rate", "promise": "Apna rate bina guess kiye", "record": "Calculator sheet"},
-    {"id": "end-01", "week": 10, "title": "End-to-end: enquiry se invoice tak", "promise": "Pura system ek video mein", "record": "Poora flow ek baar"},
-    {"id": "end-02", "week": 10, "title": "Client ka mahina — report auto", "promise": "Monthly reporting ka pura system", "record": "End-to-end report"},
-    {"id": "end-03", "week": 10, "title": "Mera setup — sab kuch ek sheet mein", "promise": "Freelancer ka pura control panel", "record": "Final dashboard tour"}
+    {
+      "id": "rev-profit",
+      "week": 1,
+      "title": "Revenue aur Profit: Farq Kya Hai?",
+      "promise": "Ek sale se dekho ki kharche nikalne ke baad kya bachta hai.",
+      "broll": [
+        "cash register",
+        "calculator",
+        "shop counter"
+      ]
+    },
+    {
+      "id": "cash-gap",
+      "week": 1,
+      "title": "Profit Hai, Phir Cash Kyun Nahi?",
+      "promise": "Invoice aur payment ke beech ka cash gap samjho.",
+      "broll": [
+        "invoice paper",
+        "wall calendar",
+        "empty wallet"
+      ]
+    },
+    {
+      "id": "break-even",
+      "week": 1,
+      "title": "Kitni Sales Par Paisa Vasool Hoga?",
+      "promise": "Ek example se apna break-even sales target nikalo.",
+      "broll": [
+        "shop owner",
+        "calculator",
+        "packing orders"
+      ]
+    },
+    {
+      "id": "rate-floor",
+      "week": 2,
+      "title": "Aapka Minimum Rate Kitna Hona Chahiye?",
+      "promise": "Rate floor nikalne ka simple formula, bina guess ke.",
+      "broll": [
+        "laptop desk",
+        "notebook pen",
+        "coffee shop"
+      ]
+    },
+    {
+      "id": "pricing-anchor",
+      "week": 2,
+      "title": "Teen Package Rakho, Chaos Kam",
+      "promise": "Good-better-best pricing se client ko choose karna aasan.",
+      "broll": [
+        "business meeting",
+        "handshake",
+        "product shelf"
+      ]
+    },
+    {
+      "id": "discount-trap",
+      "week": 2,
+      "title": "Discount Dene Se Profit Kaise Khatam Hota Hai",
+      "promise": "10% discount profit ka kitna hissa kha jata hai.",
+      "broll": [
+        "sale tag",
+        "shopping bags",
+        "market street"
+      ]
+    },
+    {
+      "id": "fixed-variable",
+      "week": 3,
+      "title": "Fixed aur Variable Kharch: Farq Samajh Lo",
+      "promise": "Kaun sa kharch badhne par badhta hai, kaun sa nahi.",
+      "broll": [
+        "office desk",
+        "warehouse boxes",
+        "electric meter"
+      ]
+    },
+    {
+      "id": "margin-math",
+      "week": 3,
+      "title": "Margin aur Markup: Yahi Galti Sabse Zyada Hoti Hai",
+      "promise": "40% markup, 40% margin nahi hota — example se dekho.",
+      "broll": [
+        "calculator numbers",
+        "accounting book",
+        "laptop spreadsheet"
+      ]
+    },
+    {
+      "id": "repeat-customer",
+      "week": 3,
+      "title": "Purana Client Naya Client Se Sasta Kyun Hai",
+      "promise": "Repeat business ka asli hisaab, ads ke kharch ke saath.",
+      "broll": [
+        "customer phone call",
+        "cafe table",
+        "handshake"
+      ]
+    },
+    {
+      "id": "invoice-terms",
+      "week": 4,
+      "title": "Advance Kitna Lena Chahiye?",
+      "promise": "50-40-10 rule se cash flow kabhi na atke.",
+      "broll": [
+        "invoice paper",
+        "writing cheque",
+        "office desk"
+      ]
+    },
+    {
+      "id": "payment-followup",
+      "week": 4,
+      "title": "Payment Late Ho To Kya Karein",
+      "promise": "Follow-up ka system jo awkward nahi lagta.",
+      "broll": [
+        "phone message",
+        "calendar",
+        "stressed businessman"
+      ]
+    },
+    {
+      "id": "late-cost",
+      "week": 4,
+      "title": "Late Payment Ka Asli Kharch",
+      "promise": "30 din late paisa kitna mehnga padta hai.",
+      "broll": [
+        "clock office",
+        "calculator",
+        "money counting"
+      ]
+    },
+    {
+      "id": "cash-forecast",
+      "week": 5,
+      "title": "3 Mahine Ka Cash Flow Pehle Se Dekho",
+      "promise": "Ek simple sheet se pata karo paisa kab kam padega.",
+      "broll": [
+        "calendar planning",
+        "laptop notes",
+        "desk papers"
+      ]
+    },
+    {
+      "id": "buffer",
+      "week": 5,
+      "title": "Kitna Buffer Rakhna Chahiye?",
+      "promise": "Ek mahine ka kharch buffer kaise banao.",
+      "broll": [
+        "savings money",
+        "piggy bank",
+        "notebook planning"
+      ]
+    },
+    {
+      "id": "seasonal",
+      "week": 5,
+      "title": "Seasonal Income Mein Survive Kaise Karein",
+      "promise": "High season ka paisa low season mein kaise chale.",
+      "broll": [
+        "market crowd",
+        "festival lights",
+        "shop shutter"
+      ]
+    },
+    {
+      "id": "expense-leak",
+      "week": 6,
+      "title": "Chhote Kharch Kaise Bade Ban Jate Hain",
+      "promise": "Subscription leak dhoondhne ka 20 minute ka tarika.",
+      "broll": [
+        "credit card",
+        "phone apps",
+        "coffee cup desk"
+      ]
+    },
+    {
+      "id": "tool-cost",
+      "week": 6,
+      "title": "Tool Stack Ka Kharch Control Mein Rakho",
+      "promise": "Kaun sa tool paisa vasool hai, kaun sa nahi.",
+      "broll": [
+        "laptop screen",
+        "desk setup",
+        "notebook"
+      ]
+    },
+    {
+      "id": "tax-setaside",
+      "week": 6,
+      "title": "Tax Ka Paisa Alag Kaise Rakhein",
+      "promise": "Har payment se ek hissa side mein — bina tension.",
+      "broll": [
+        "money counting",
+        "calculator",
+        "file folder"
+      ]
+    },
+    {
+      "id": "ad-roi",
+      "week": 7,
+      "title": "Ads Par Paisa Vasool Hai Ya Nahi",
+      "promise": "ROI nikalne ka formula — ek number se faisla.",
+      "broll": [
+        "phone advertising",
+        "laptop analytics",
+        "city billboard"
+      ]
+    },
+    {
+      "id": "lead-cost",
+      "week": 7,
+      "title": "Ek Lead Ka Aapko Kitna Padta Hai",
+      "promise": "Lead cost aur closing rate se pata karo ads chalane layak hai ya nahi.",
+      "broll": [
+        "handshake office",
+        "phone call",
+        "market"
+      ]
+    },
+    {
+      "id": "test-budget",
+      "week": 7,
+      "title": "Ads Test Karne Ka Chhota Budget",
+      "promise": "Kam paise mein test karke decide karo.",
+      "broll": [
+        "calculator money",
+        "laptop planning",
+        "cafe"
+      ]
+    },
+    {
+      "id": "value-pricing",
+      "week": 8,
+      "title": "Ghante Ke Hisaab Se Charge Karna Kab Band Karein",
+      "promise": "Value pricing se same kaam, zyada rate.",
+      "broll": [
+        "business meeting",
+        "laptop notes",
+        "handshake"
+      ]
+    },
+    {
+      "id": "scope-creep",
+      "week": 8,
+      "title": "Client Ka Extra Kaam: Free Nahi Karo",
+      "promise": "Scope creep ko politely charge kaise karein.",
+      "broll": [
+        "messy desk papers",
+        "phone call",
+        "typing laptop"
+      ]
+    },
+    {
+      "id": "retainer",
+      "week": 8,
+      "title": "Retainer Model Se Stable Income",
+      "promise": "Monthly retainer ka structure aur price.",
+      "broll": [
+        "calendar planner",
+        "office desk",
+        "contract paper"
+      ]
+    },
+    {
+      "id": "first-hire",
+      "week": 9,
+      "title": "Pehla Hire Kab Karein",
+      "promise": "Kab aapka time itna mehnga ho jata hai ki hire sasta padta hai.",
+      "broll": [
+        "team meeting",
+        "office team",
+        "interview"
+      ]
+    },
+    {
+      "id": "delegate",
+      "week": 9,
+      "title": "Kaun Sa Kaam Outsource Karein",
+      "promise": "Kaam chhodne ka order: pehle kya, baad mein kya.",
+      "broll": [
+        "team working",
+        "laptop meeting",
+        "office"
+      ]
+    },
+    {
+      "id": "systems",
+      "week": 9,
+      "title": "System Banao Ya Busy Raho",
+      "promise": "Repeatable process se hi business scale hota hai.",
+      "broll": [
+        "checklist",
+        "warehouse process",
+        "team work"
+      ]
+    },
+    {
+      "id": "payment-fees",
+      "week": 10,
+      "title": "Payment Gateway Fees Ka Asli Hisaab",
+      "promise": "2% fees aapke margin ka kitna hissa hai.",
+      "broll": [
+        "card payment",
+        "phone payment",
+        "cash register"
+      ]
+    },
+    {
+      "id": "loan-cost",
+      "week": 10,
+      "title": "Loan Ya EMI Ka Asli Cost",
+      "promise": "Interest ka number samajhne ka simple tarika.",
+      "broll": [
+        "bank building",
+        "calculator",
+        "documents signing"
+      ]
+    },
+    {
+      "id": "insurance",
+      "week": 10,
+      "title": "Business Insurance: Zaroori Ya Nahi?",
+      "promise": "Kaun sa cover chhote business ke liye matlab rakhta hai.",
+      "broll": [
+        "documents signing",
+        "office desk",
+        "handshake"
+      ]
+    }
   ]
 }
