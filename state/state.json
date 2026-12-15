@@ -1,6 +1,7 @@
 {
   "used_topics": [
-    "rev-profit"
+    "rev-profit",
+    "cash-gap"
   ],
   "videos": [
     {
@@ -10,6 +11,14 @@
       "youtube_id": null,
       "privacy": "private",
       "at": "2026-12-14T19:53:38+00:00"
+    },
+    {
+      "topic": "cash-gap",
+      "title": "Books Mein Profit, Jeb Khali? Samjho Cash Gap!",
+      "slug": "cash-gap-profit-hai-phir-cash-kyun-nahi",
+      "youtube_id": null,
+      "privacy": "private",
+      "at": "2026-12-15T23:38:49+00:00"
     }
   ]
 }
