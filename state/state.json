@@ -1,7 +1,8 @@
 {
   "used_topics": [
     "rev-profit",
-    "cash-gap"
+    "cash-gap",
+    "break-even"
   ],
   "videos": [
     {
@@ -19,6 +20,14 @@
       "youtube_id": null,
       "privacy": "private",
       "at": "2026-12-15T23:38:49+00:00"
+    },
+    {
+      "topic": "break-even",
+      "title": "Kitni Sales Par Paisa Vasool Hoga? Break Even Formula",
+      "slug": "break-even-kitni-sales-par-paisa-vasool-hoga",
+      "youtube_id": null,
+      "privacy": "private",
+      "at": "2026-12-16T14:46:17+00:00"
     }
   ]
 }
