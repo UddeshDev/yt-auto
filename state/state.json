@@ -2,7 +2,8 @@
   "used_topics": [
     "rev-profit",
     "cash-gap",
-    "break-even"
+    "break-even",
+    "rate-floor"
   ],
   "videos": [
     {
@@ -28,6 +29,14 @@
       "youtube_id": null,
       "privacy": "private",
       "at": "2026-12-16T14:46:17+00:00"
+    },
+    {
+      "topic": "rate-floor",
+      "title": "Apna Minimum Rate Kaise Decide Karein? Simple Formula",
+      "slug": "rate-floor-aapka-minimum-rate-kitna-hona-chahiye",
+      "youtube_id": null,
+      "privacy": "private",
+      "at": "2026-12-17T10:17:40+00:00"
     }
   ]
 }
