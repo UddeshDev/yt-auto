@@ -3,7 +3,8 @@
     "rev-profit",
     "cash-gap",
     "break-even",
-    "rate-floor"
+    "rate-floor",
+    "pricing-anchor"
   ],
   "videos": [
     {
@@ -37,6 +38,14 @@
       "youtube_id": null,
       "privacy": "private",
       "at": "2026-12-17T10:17:40+00:00"
+    },
+    {
+      "topic": "pricing-anchor",
+      "title": "3 Pricing Packages Se Sales Double Karo",
+      "slug": "pricing-anchor-teen-package-rakho-chaos-kam",
+      "youtube_id": null,
+      "privacy": "private",
+      "at": "2026-12-18T10:01:18+00:00"
     }
   ]
 }
