@@ -4,7 +4,8 @@
     "cash-gap",
     "break-even",
     "rate-floor",
-    "pricing-anchor"
+    "pricing-anchor",
+    "discount-trap"
   ],
   "videos": [
     {
@@ -46,6 +47,14 @@
       "youtube_id": null,
       "privacy": "private",
       "at": "2026-12-18T10:01:18+00:00"
+    },
+    {
+      "topic": "discount-trap",
+      "title": "Discount Dene Se Profit Kaise Khatam Hota Hai — test run",
+      "slug": "discount-trap-discount-dene-se-profit-kaise-khatam-hota-hai",
+      "youtube_id": null,
+      "privacy": "private",
+      "at": "2026-12-19T09:30:54+00:00"
     }
   ]
 }
