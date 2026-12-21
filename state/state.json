@@ -6,7 +6,8 @@
     "rate-floor",
     "pricing-anchor",
     "discount-trap",
-    "fixed-variable"
+    "fixed-variable",
+    "margin-math"
   ],
   "videos": [
     {
@@ -64,6 +65,14 @@
       "youtube_id": null,
       "privacy": "private",
       "at": "2026-12-20T09:42:05+00:00"
+    },
+    {
+      "topic": "margin-math",
+      "title": "Margin aur Markup: Yahi Galti Sabse Zyada Hoti Hai — test run",
+      "slug": "margin-math-margin-aur-markup-yahi-galti-sabse-zyada-hoti-ha",
+      "youtube_id": null,
+      "privacy": "private",
+      "at": "2026-12-21T11:00:10+00:00"
     }
   ]
 }
