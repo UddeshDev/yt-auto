@@ -9,7 +9,8 @@
     "fixed-variable",
     "margin-math",
     "repeat-customer",
-    "invoice-terms"
+    "invoice-terms",
+    "payment-followup"
   ],
   "videos": [
     {
@@ -91,6 +92,14 @@
       "youtube_id": null,
       "privacy": "private",
       "at": "2026-12-23T10:37:44+00:00"
+    },
+    {
+      "topic": "payment-followup",
+      "title": "Late Payment Ka Follow-Up: Bina Awkward Lage Paise Nikalo",
+      "slug": "payment-followup-payment-late-ho-to-kya-karein",
+      "youtube_id": null,
+      "privacy": "private",
+      "at": "2026-12-24T10:49:57+00:00"
     }
   ]
 }
