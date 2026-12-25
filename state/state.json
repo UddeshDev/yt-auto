@@ -10,7 +10,8 @@
     "margin-math",
     "repeat-customer",
     "invoice-terms",
-    "payment-followup"
+    "payment-followup",
+    "late-cost"
   ],
   "videos": [
     {
@@ -100,6 +101,14 @@
       "youtube_id": null,
       "privacy": "private",
       "at": "2026-12-24T10:49:57+00:00"
+    },
+    {
+      "topic": "late-cost",
+      "title": "Late Payment Ka Asli Kharch — test run",
+      "slug": "late-cost-late-payment-ka-asli-kharch",
+      "youtube_id": null,
+      "privacy": "private",
+      "at": "2026-12-25T10:58:39+00:00"
     }
   ]
 }
