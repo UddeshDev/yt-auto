@@ -11,7 +11,8 @@
     "repeat-customer",
     "invoice-terms",
     "payment-followup",
-    "late-cost"
+    "late-cost",
+    "cash-forecast"
   ],
   "videos": [
     {
@@ -109,6 +110,14 @@
       "youtube_id": null,
       "privacy": "private",
       "at": "2026-12-25T10:58:39+00:00"
+    },
+    {
+      "topic": "cash-forecast",
+      "title": "3 Mahine Ka Cash Flow Pehle Se Dekho — test run",
+      "slug": "cash-forecast-3-mahine-ka-cash-flow-pehle-se-dekho",
+      "youtube_id": null,
+      "privacy": "private",
+      "at": "2026-12-26T10:27:13+00:00"
     }
   ]
 }
