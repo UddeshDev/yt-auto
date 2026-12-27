@@ -12,7 +12,8 @@
     "invoice-terms",
     "payment-followup",
     "late-cost",
-    "cash-forecast"
+    "cash-forecast",
+    "buffer"
   ],
   "videos": [
     {
@@ -118,6 +119,14 @@
       "youtube_id": null,
       "privacy": "private",
       "at": "2026-12-26T10:27:13+00:00"
+    },
+    {
+      "topic": "buffer",
+      "title": "Kitna Buffer Rakhna Chahiye? — test run",
+      "slug": "buffer-kitna-buffer-rakhna-chahiye",
+      "youtube_id": null,
+      "privacy": "private",
+      "at": "2026-12-27T10:36:42+00:00"
     }
   ]
 }
