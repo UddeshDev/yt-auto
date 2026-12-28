@@ -13,7 +13,8 @@
     "payment-followup",
     "late-cost",
     "cash-forecast",
-    "buffer"
+    "buffer",
+    "seasonal"
   ],
   "videos": [
     {
@@ -127,6 +128,14 @@
       "youtube_id": null,
       "privacy": "private",
       "at": "2026-12-27T10:36:42+00:00"
+    },
+    {
+      "topic": "seasonal",
+      "title": "Seasonal Income Mein Survive Kaise Karein — test run",
+      "slug": "seasonal-seasonal-income-mein-survive-kaise-karein",
+      "youtube_id": null,
+      "privacy": "private",
+      "at": "2026-12-28T12:02:21+00:00"
     }
   ]
 }
