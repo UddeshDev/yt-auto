@@ -14,7 +14,8 @@
     "late-cost",
     "cash-forecast",
     "buffer",
-    "seasonal"
+    "seasonal",
+    "expense-leak"
   ],
   "videos": [
     {
@@ -136,6 +137,14 @@
       "youtube_id": null,
       "privacy": "private",
       "at": "2026-12-28T12:02:21+00:00"
+    },
+    {
+      "topic": "expense-leak",
+      "title": "Chhote Kharch Kaise Bade Ban Jate Hain — test run",
+      "slug": "expense-leak-chhote-kharch-kaise-bade-ban-jate-hain",
+      "youtube_id": null,
+      "privacy": "private",
+      "at": "2026-12-29T11:29:53+00:00"
     }
   ]
 }
