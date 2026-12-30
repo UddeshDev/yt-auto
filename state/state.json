@@ -15,7 +15,8 @@
     "cash-forecast",
     "buffer",
     "seasonal",
-    "expense-leak"
+    "expense-leak",
+    "tool-cost"
   ],
   "videos": [
     {
@@ -145,6 +146,14 @@
       "youtube_id": null,
       "privacy": "private",
       "at": "2026-12-29T11:29:53+00:00"
+    },
+    {
+      "topic": "tool-cost",
+      "title": "Tool Stack Ka Kharch Control Mein Rakho — test run",
+      "slug": "tool-cost-tool-stack-ka-kharch-control-mein-rakho",
+      "youtube_id": null,
+      "privacy": "private",
+      "at": "2026-12-30T11:02:38+00:00"
     }
   ]
 }
