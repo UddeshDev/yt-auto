@@ -16,7 +16,8 @@
     "buffer",
     "seasonal",
     "expense-leak",
-    "tool-cost"
+    "tool-cost",
+    "tax-setaside"
   ],
   "videos": [
     {
@@ -154,6 +155,14 @@
       "youtube_id": null,
       "privacy": "private",
       "at": "2026-12-30T11:02:38+00:00"
+    },
+    {
+      "topic": "tax-setaside",
+      "title": "Tax Ka Paisa Side Kaise Rakhein? Zero Tension Rule",
+      "slug": "tax-setaside-tax-ka-paisa-alag-kaise-rakhein",
+      "youtube_id": null,
+      "privacy": "private",
+      "at": "2026-12-31T11:26:40+00:00"
     }
   ]
 }
