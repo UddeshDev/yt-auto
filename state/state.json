@@ -18,7 +18,8 @@
     "expense-leak",
     "tool-cost",
     "tax-setaside",
-    "ad-roi"
+    "ad-roi",
+    "lead-cost"
   ],
   "videos": [
     {
@@ -172,6 +173,14 @@
       "youtube_id": null,
       "privacy": "private",
       "at": "2027-01-01T11:38:39+00:00"
+    },
+    {
+      "topic": "lead-cost",
+      "title": "Ek Lead Ka Aapko Kitna Padta Hai — test run",
+      "slug": "lead-cost-ek-lead-ka-aapko-kitna-padta-hai",
+      "youtube_id": null,
+      "privacy": "private",
+      "at": "2027-01-01T12:28:47+00:00"
     }
   ]
 }
