@@ -17,7 +17,8 @@
     "seasonal",
     "expense-leak",
     "tool-cost",
-    "tax-setaside"
+    "tax-setaside",
+    "ad-roi"
   ],
   "videos": [
     {
@@ -163,6 +164,14 @@
       "youtube_id": null,
       "privacy": "private",
       "at": "2026-12-31T11:26:40+00:00"
+    },
+    {
+      "topic": "ad-roi",
+      "title": "Ads Par Paisa Vasool Hai? ROI Ka Ek Formula",
+      "slug": "ad-roi-ads-par-paisa-vasool-hai-ya-nahi",
+      "youtube_id": null,
+      "privacy": "private",
+      "at": "2027-01-01T11:38:39+00:00"
     }
   ]
 }
